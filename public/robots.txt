@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://blog.thethalium.ch/sitemap-index.xml
+Sitemap: https://tlsenz.github.io/sitemap-index.xml
