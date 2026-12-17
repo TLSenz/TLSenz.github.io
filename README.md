@@ -1,6 +1,6 @@
 # Thalium's Blog
 
-A small, dark-themed personal blog built with [Astro](https://astro.build), Tailwind CSS and Cloudflare Workers. Live at [blog.thethalium.ch](https://blog.thethalium.ch).
+A small, dark-themed personal blog built with [Astro](https://astro.build), Tailwind CSS and GitHub Pages. Live at [tlsenz.github.io](https://tlsenz.github.io).
 
 ## Commands
 
@@ -73,4 +73,4 @@ separate file; posts with the same base slug are linked as translations of each 
 
 ## Deployment
 
-Deployed as a static site on Cloudflare Workers via `wrangler` (see `wrangler.jsonc`).
+Every push to `main` deploys the site to GitHub Pages (see `.github/workflows/deploy.yml`). `wrangler.jsonc` is the old Cloudflare Workers setup for blog.thethalium.ch.

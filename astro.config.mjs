@@ -5,7 +5,7 @@ import sitemap from "@astrojs/sitemap";
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://blog.thethalium.ch',
+  site: 'https://tlsenz.github.io',
   vite: {
     plugins: [tailwindcss()],
   },
