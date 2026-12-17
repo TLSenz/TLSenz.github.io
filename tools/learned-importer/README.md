@@ -3,7 +3,7 @@
 A tiny native macOS app for adding notes to the **Things I Learned** section of the blog.
 
 Drop in a Markdown file, give it a title, and the app writes a note with frontmatter to
-`src/content/learned/`. The note shows up on `/learned` the next time the site is built.
+`src/content/learned/`. The site no longer publishes these notes.
 
 ## Build and install
 

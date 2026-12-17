@@ -1,33 +1,73 @@
 @import "tailwindcss";
-
 @plugin "@tailwindcss/typography";
 
-@theme {
-  --color-background: #000000;
-  --color-foreground: #ffffff;
-  --color-accent: #6ee787;
-}
-
 @layer base {
-  ::selection {
-    background-color: var(--color-accent);
-    color: #000000;
-  }
-
-  html, body {
-    background-color: var(--color-background);
-    color: var(--color-foreground);
-    min-height: 100vh;
-    margin: 0;
-  }
-
   html {
-    -webkit-text-size-adjust: 100%;
-    text-size-adjust: 100%;
+    color-scheme: dark;
+    background: #121212;
+    color: #f5f5f5;
+    font-family: system-ui, sans-serif;
   }
 
-  h1, h2, h3, h4 {
-    color: var(--color-foreground);
-    text-wrap: balance;
+  body {
+    max-width: 50rem;
+    margin: clamp(1rem, 6vw, 5rem) auto;
+    padding: 0 clamp(1.25rem, 7vw, 4rem);
+    background: #1e1e1e;
+    border-radius: 0.5rem;
+    box-shadow: 0 1px 4px #00000033;
+    overflow-wrap: anywhere;
+  }
+
+  main {
+    padding-block: clamp(2rem, 5vw, 3rem);
+  }
+
+  h1, h2, h3, .brand {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: bold;
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+    text-wrap: pretty;
+  }
+
+  h1 { font-size: clamp(2rem, 5vw, 2.5rem); }
+  h2 { font-size: clamp(1.45rem, 4vw, 1.875rem); }
+
+  nav, .masthead {
+    display: flex;
+    align-items: center;
+  }
+
+  .masthead {
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding-block: 2rem;
+    border-bottom: 1px solid #404040;
+  }
+
+  .brand {
+    font-size: clamp(1.25rem, 4vw, 1.625rem);
+  }
+
+  nav {
+    gap: clamp(1rem, 4vw, 1.75rem);
+    font-size: 0.9375rem;
+    color: #bdbdbd;
+  }
+
+  a { text-underline-offset: 0.25em; }
+
+  nav a:hover, nav a[aria-current] {
+    color: #fff;
+    text-decoration: underline;
+    text-underline-offset: 0.45em;
+  }
+
+  @media (max-width: 52rem) {
+    body { margin: 0.75rem; }
+    .masthead { padding-block: 1.5rem; }
+    nav { font-size: 0.875rem; }
   }
 }
