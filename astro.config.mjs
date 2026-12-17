@@ -12,7 +12,7 @@ export default defineConfig({
   integrations: [sitemap()],
   markdown: {
     shikiConfig: {
-      theme: 'dracula',
+      theme: 'github-dark',
       wrap: false,
     },
   },
