@@ -17,6 +17,10 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      # Dates like "2026-10-6" are parsed in local time; build in Zurich time
+      # so the output matches local builds.
+      TZ: Europe/Zurich
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
