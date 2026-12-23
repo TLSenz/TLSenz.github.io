@@ -2,36 +2,65 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
 import { DEFAULT_LOCALE, groupTranslations, parsePostId } from '../utils/i18n';
-import { formatDate } from '../utils/format';
+import { estimateReadingTime, formatDate } from '../utils/format';
+import { extractUniqueTags, sortPostsByDate } from '../utils/blog';
 import { SITE_TITLE } from '../consts';
 
 const published = (await getCollection('blog')).filter((post) => !post.data.draft);
 const groups = groupTranslations(published);
-const posts = [...groups.values()]
-  .map((group) => group.find((p) => parsePostId(p.id).locale === DEFAULT_LOCALE) ?? group[0])
-  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+const posts = sortPostsByDate(
+  [...groups.values()].map(
+    (group) => group.find((p) => parsePostId(p.id).locale === DEFAULT_LOCALE) ?? group[0],
+  ),
+);
+const allTags = extractUniqueTags(posts);
 ---
 
 <BaseLayout title={SITE_TITLE}>
   <h1 class="font-sans text-xs font-semibold uppercase tracking-[0.15em] text-neutral-400">Latest posts</h1>
+  {
+    allTags.length > 0 && (
+      <ul aria-label="Topics" class="mt-4 flex flex-wrap gap-2">
+        {allTags.map((tag) => (
+          <li class="rounded-full border border-neutral-700 px-2.5 py-0.5 text-xs text-neutral-300">
+            #{tag}
+          </li>
+        ))}
+      </ul>
+    )
+  }
   <ul class="divide-y divide-neutral-700">
     {
-      posts.map(({ id, data }) => (
-        <li>
-          <a href={`/blog/${id}/`} class="group block py-8">
-            <time datetime={data.pubDate.toISOString()} class="text-sm text-neutral-400">
-              {formatDate(data.pubDate, parsePostId(id).locale)}
-            </time>
-            <h2 class="mt-2 flex items-baseline justify-between gap-4">
-              <span class="group-hover:underline">{data.title}</span>
-              <span aria-hidden="true" class="font-sans text-xl font-normal text-neutral-400 group-hover:text-white">↗</span>
-            </h2>
-            {data.description !== data.title && (
-              <p class="mt-3 leading-relaxed text-neutral-300">{data.description}</p>
-            )}
-          </a>
-        </li>
-      ))
+      posts.map(({ id, data, body }) => {
+        const minutes = estimateReadingTime(body);
+        const tags = data.tags ?? [];
+        return (
+          <li>
+            <a href={`/blog/${id}/`} class="group block py-8">
+              <p class="text-sm text-neutral-400">
+                <time datetime={data.pubDate.toISOString()}>
+                  {formatDate(data.pubDate, parsePostId(id).locale)}
+                </time>
+                {minutes > 0 && <span> &middot; {minutes} min read</span>}
+              </p>
+              <h2 class="mt-2 flex items-baseline justify-between gap-4">
+                <span class="group-hover:underline">{data.title}</span>
+                <span aria-hidden="true" class="font-sans text-xl font-normal text-neutral-400 group-hover:text-white">↗</span>
+              </h2>
+              {data.description !== data.title && (
+                <p class="mt-3 leading-relaxed text-neutral-300">{data.description}</p>
+              )}
+              {tags.length > 0 && (
+                <div class="mt-3 flex flex-wrap gap-2">
+                  {tags.map((tag) => (
+                    <span class="text-xs text-neutral-400">#{tag.toLowerCase()}</span>
+                  ))}
+                </div>
+              )}
+            </a>
+          </li>
+        );
+      })
     }
   </ul>
 </BaseLayout>
